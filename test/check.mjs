@@ -208,7 +208,7 @@ if (process.env.MIRROR !== "1") {
   const localCore = extractCore(localText, "mandate-verify.mjs");
   ok("verify.html core matches this file's core", pageCore === localCore);
   livePublishedFingerprint = /id="sample-key-fingerprint"[^>]*>([0-9a-f]{64})</.exec(livePage)?.[1] ?? null;
-  const liveSnippetFingerprint = /--expect-fingerprint\s+([0-9a-f]{64})/.exec(livePage)?.[1] ?? null;
+  const liveSnippetFingerprint = /--expect-fingerprint(?:<\/span>)?\s+([0-9a-f]{64})/.exec(livePage)?.[1] ?? null;
   ok("verify.html publishes one sample fingerprint in both places",
     livePublishedFingerprint !== null && livePublishedFingerprint === liveSnippetFingerprint,
     `note=${livePublishedFingerprint} cli=${liveSnippetFingerprint}`);
